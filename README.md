@@ -1,4 +1,2 @@
-1) Vercel > المشروع > Settings > Environment Variables: الاسم APIFOOTBALL_KEY والقيمة مفتاحك، ثم Save.
-2) GitHub: ارفع الملفات. الملف api/matches.js يجب أن يبقى داخل مجلد api.
-3) لا تحذف config.js الموجود عندك.
-4) Vercel > Deployments > Redeploy.
+فك الضغط ثم ارفع كل الملفات إلى المستودع (Add file > Upload files > Commit).
+إذا كان config.js عندك فيه بيانات Supabase فانسخ url و key إلى الملف الجديد.
