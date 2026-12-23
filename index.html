@@ -11,108 +11,113 @@
 body{margin:0;background:#fff;color:#111;font:600 15px/1.7 Tahoma,Arial,sans-serif}
 header{background:#D90429;color:#fff;display:flex;gap:10px;align-items:center;padding:10px 14px;font-size:21px}
 .s{background:#fff;color:#D90429;border-radius:12px;width:46px;height:46px;display:grid;place-items:center;font:900 italic 36px Arial}
-nav{position:sticky;top:0;background:#111;display:flex;gap:16px;overflow-x:auto;white-space:nowrap;padding:10px 14px}
-nav a{color:#fff;text-decoration:none}
+nav{position:sticky;top:0;z-index:2;background:#111;display:flex;gap:18px;overflow-x:auto;white-space:nowrap;padding:10px 14px}
+nav a,footer a{color:#fff;text-decoration:none}
 main{max-width:800px;margin:auto;padding:10px}
 section{scroll-margin-top:55px}
 h2{border-right:5px solid #D90429;padding-right:9px;font-size:18px}
 .box,details{border:1px solid #e5e5e5;border-radius:12px;padding:10px;margin-bottom:10px}
-.box>img{width:100%;border-radius:10px}
+.box img.full{width:100%;border-radius:10px}
+#hero{min-height:220px;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#D90429,#111);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;margin-bottom:10px}
+#hero img{width:100%;display:block}
+#hero h3{margin:0;padding:10px 14px;background:#111}
 .row{display:grid;grid-template-columns:1fr auto 1fr;text-align:center;align-items:center;gap:6px}
-.row img{width:28px;height:28px;display:block;margin:auto}
+.row img{width:30px;height:30px;object-fit:contain;display:block;margin:auto}
 b.r{color:#D90429}
 .g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:13px}
 .g img{width:100%;max-height:100px;object-fit:contain}
-button,select{font:inherit;border:1px solid #ddd;background:#fff;border-radius:9px;padding:6px 14px}
+button{font:inherit;border:1px solid #ddd;background:#fff;border-radius:9px;padding:6px 16px}
 button.on{background:#D90429;color:#fff}
-table{width:100%;text-align:center}
+footer{background:#111;display:flex;flex-wrap:wrap;gap:16px;justify-content:center;padding:16px;color:#888}
 </style>
 </head>
 <body>
 <header><span class="s">S</span><b>شبوة سبورت</b></header>
 <nav><a href="#news">الأخبار</a><a href="#match">المباريات</a><a href="#comps">الدوريات</a><a href="#clubs">الأندية</a><a href="#office">المكتب</a><a href="#archive">الأرشيف</a><a href="#players">اللاعبون</a></nav>
 <main>
-<section id="news"><h2>الأخبار</h2><div id="n"><div class="box">كرة القدم الشبوانية.. من الملعب إلى الجمهور</div></div></section>
+<section id="news"><div id="hero"><h3>كرة القدم الشبوانية.. من الملعب إلى الجمهور</h3></div><div id="n"></div></section>
 <section id="match"><h2>المباريات</h2>
 <p><button data-d="-1">أمس</button> <button data-d="0" class="on">اليوم</button> <button data-d="1">غدًا</button></p>
 <div id="local"></div><div id="m"></div></section>
-<section id="comps"><h2>الدوريات</h2><select id="sel"><option value="">ترتيب الدوري</option></select><div id="tbl"></div><div id="lg"></div></section>
-<section id="clubs"><h2>الأندية</h2><details><summary>أندية شبوة - اضغط هنا</summary><div class="g" id="cl"></div></details></section>
-<section id="office"><h2>مكتب الشباب والرياضة - شبوة</h2><div class="box">لا يُنشر في هذا القسم إلا بموافقة المكتب.</div><div id="of"></div></section>
-<section id="archive"><h2>أرشيف كرة القدم</h2><div id="ar"></div></section>
-<section id="players"><h2>اللاعبون</h2><div id="pl"></div></section>
+<section id="comps"><h2>الدوريات</h2><div id="lg"></div></section>
+<section id="clubs"><details><summary>أندية شبوة - اضغط هنا</summary><div class="g" id="cl"></div></details></section>
+<section id="office"><h2>مكتب الشباب والرياضة - شبوة</h2><div class="box">الواجهة الرسمية للمكتب، ولا يُنشر فيها إلا بموافقته.</div><div id="of">لا يوجد منشور بعد.</div></section>
+<section id="archive"><h2>أرشيف كرة القدم</h2><div id="ar">لا يوجد محتوى بعد.</div></section>
+<section id="players"><h2>اللاعبون</h2><div id="pl">لم يُضف لاعبون بعد.</div></section>
 </main>
+<footer><a href="https://x.com/Shabwahsport">X</a><a href="https://www.facebook.com/share/1KAndMtfTA/">فيسبوك</a><a href="https://www.instagram.com/shabwahsport">انستقرام</a><a href="https://www.tiktok.com/@shabwahsport">تيك توك</a><a href="https://t.me/boost/ShabwahSport">تيليجرام</a><a href="https://whatsapp.com/channel/0029VbEZANuAzNbmeUR4B822">قناة واتساب</a><a href="https://chat.whatsapp.com/BUUwZnOpTVc3906Fz0sttu">قروب واتساب</a><a href="https://www.snapchat.com/add/shabwa_sport">سناب</a><small>v7</small></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script src="logos.js"></script>
 <script>
-const KEY="22cdd2bdb51db2353bebea41173a3d17";
+const KEY=(window.CFG&&CFG.football)||"22cdd2bdb51db2353bebea41173a3d17";
 const $=i=>document.getElementById(i);
 const e=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const AR=Object.fromEntries("Al-Nassr=النصر|Al-Ahli Jeddah=الأهلي|Al-Hilal Saudi FC=الهلال|Al-Ittihad FC=الاتحاد|Al Ahly=الأهلي المصري|Zamalek SC=الزمالك|Real Madrid=ريال مدريد|Barcelona=برشلونة|Atletico Madrid=أتلتيكو مدريد|Manchester City=مانشستر سيتي|Manchester United=مانشستر يونايتد|Liverpool=ليفربول|Arsenal=أرسنال|Chelsea=تشيلسي|Tottenham=توتنهام|Juventus=يوفنتوس|Inter=إنتر ميلان|AC Milan=ميلان|Napoli=نابولي|Bayern Munich=بايرن ميونخ|Borussia Dortmund=دورتموند|Paris Saint Germain=باريس سان جيرمان|Yemen=اليمن|Saudi-Arabia=السعودية|Egypt=مصر|Morocco=المغرب|England=إنجلترا|Spain=إسبانيا|Italy=إيطاليا|Germany=ألمانيا|France=فرنسا|World=العالم|Premier League=الدوري الممتاز|Super Cup=كأس السوبر".split("|").map(x=>x.split("=")));
-const ar=n=>AR[n]||n;
-const ARAB=["Yemen","Saudi-Arabia","Egypt","Morocco","Algeria","Tunisia","Iraq","Jordan","Qatar","United-Arab-Emirates","Kuwait","Oman","Bahrain","Sudan","Libya","Lebanon","Syria","Palestine"];
-const WORLD=[1,2,3,4,6,9,12,15,17,39,140,135,78,61];
-const L={"ksa.1":"الدوري السعودي","eng.1":"الدوري الإنجليزي","esp.1":"الدوري الإسباني","ita.1":"الدوري الإيطالي","ger.1":"الدوري الألماني","fra.1":"الدوري الفرنسي","uefa.champions":"دوري أبطال أوروبا"};
-const ESPN="https://site.api.espn.com/apis/";
-const json=async(u,o)=>(await fetch(u,o)).json();
+const norm=s=>String(s).toLowerCase().replace(/\b(fc|sc|cf|afc|ac|as|club)\b/g,"").replace(/[^a-z]/g,"");
+const NAMES="Al-Nassr=النصر|Al-Ahli Jeddah=الأهلي|Al Ahli=الأهلي|Al-Hilal Saudi=الهلال|Al Hilal=الهلال|Al-Ittihad=الاتحاد|Al-Qadisiyah=القادسية|Al-Shabab=الشباب|Al-Ettifaq=الاتفاق|Al-Taawon=التعاون|Al-Fateh=الفتح|Al-Fayha=الفيحاء|Al Khaleej Saihat=الخليج|Al-Riyadh=الرياض|Damac=ضمك|Al Kholood=الخلود|NEOM=نيوم|Al Ahly=الأهلي المصري|Zamalek=الزمالك|Pyramids=بيراميدز|Al Masry=المصري|Wydad=الوداد|Raja Casablanca=الرجاء|Esperance Tunis=الترجي|Al Sadd=السد|Al-Ain=العين|Real Madrid=ريال مدريد|Barcelona=برشلونة|Atletico Madrid=أتلتيكو مدريد|Sevilla=إشبيلية|Valencia=فالنسيا|Villarreal=فياريال|Real Betis=ريال بيتيس|Real Sociedad=ريال سوسيداد|Athletic Club=أتلتيك بلباو|Manchester City=مانشستر سيتي|Manchester United=مانشستر يونايتد|Liverpool=ليفربول|Arsenal=أرسنال|Chelsea=تشيلسي|Tottenham=توتنهام|Tottenham Hotspur=توتنهام|Newcastle=نيوكاسل|Newcastle United=نيوكاسل|Aston Villa=أستون فيلا|West Ham=وست هام|West Ham United=وست هام|Everton=إيفرتون|Brighton=برايتون|Fulham=فولهام|Brentford=برينتفورد|Crystal Palace=كريستال بالاس|Wolves=وولفرهامبتون|Bournemouth=بورنموث|Nottingham Forest=نوتنغهام فورست|Leeds=ليدز|Sunderland=سندرلاند|Burnley=بيرنلي|Juventus=يوفنتوس|Inter=إنتر ميلان|Internazionale=إنتر ميلان|Milan=ميلان|Napoli=نابولي|Roma=روما|Lazio=لاتسيو|Atalanta=أتالانتا|Fiorentina=فيورنتينا|Bayern Munich=بايرن ميونخ|Borussia Dortmund=دورتموند|Bayer Leverkusen=ليفركوزن|RB Leipzig=لايبزيغ|Paris Saint Germain=باريس سان جيرمان|Paris Saint-Germain=باريس سان جيرمان|Marseille=مارسيليا|Lyon=ليون|Monaco=موناكو|Yemen=اليمن|Saudi Arabia=السعودية|Egypt=مصر|Morocco=المغرب|Algeria=الجزائر|Tunisia=تونس|Iraq=العراق|Jordan=الأردن|Qatar=قطر|Oman=عمان|Kuwait=الكويت|Bahrain=البحرين|United Arab Emirates=الإمارات|Syria=سوريا|Palestine=فلسطين|Lebanon=لبنان|Sudan=السودان|Libya=ليبيا";
+const AR={};NAMES.split("|").forEach(x=>{const[a,b]=x.split("=");AR[norm(a)]=b});
+const ar=n=>/[\u0600-\u06FF]/.test(n)?n:AR[norm(n)];
+const LG={1:"كأس العالم",2:"دوري أبطال أوروبا",3:"الدوري الأوروبي",6:"كأس أمم أفريقيا",12:"دوري أبطال أفريقيا",17:"دوري أبطال آسيا للنخبة",39:"الدوري الإنجليزي",45:"كأس الاتحاد الإنجليزي",48:"كأس الرابطة الإنجليزية",61:"الدوري الفرنسي",78:"الدوري الألماني",135:"الدوري الإيطالي",140:"الدوري الإسباني",143:"كأس ملك إسبانيا",233:"الدوري المصري",200:"الدوري المغربي",307:"الدوري السعودي",504:"كأس الملك",826:"كأس السوبر السعودي",848:"دوري المؤتمر الأوروبي"};
+const CO={Yemen:"اليمن","Saudi-Arabia":"السعودية",Egypt:"مصر",Morocco:"المغرب",Algeria:"الجزائر",Tunisia:"تونس",Iraq:"العراق",Jordan:"الأردن",Qatar:"قطر",Oman:"عمان",Kuwait:"الكويت",Bahrain:"البحرين","United-Arab-Emirates":"الإمارات"};
 const ymd=d=>new Date(Date.now()+(3*3600+d*86400)*1000).toISOString().slice(0,10);
-const pic=u=>/^(https:|data:image)/.test(u||"")?`<img src="${e(u)}" alt="">`:"";
-const row=(h,a,mid,st,hl,al)=>`<div class="box"><div class="row"><span>${pic(hl)}${e(h)}</span><span><b class="r">${mid}</b><br><small>${e(st)}</small></span><span>${pic(al)}${e(a)}</span></div></div>`;
+const pic=(u,c="")=>/^(https:|data:image)/.test(u||"")?`<img class="${c}" src="${e(u)}" alt="">`:"";
+const row=(h,a,mid,st,hl,al)=>`<div class="box"><div class="row"><span>${pic(hl)}${e(h)}</span><span><b class="r">${e(mid)}</b><br><small>${e(st)}</small></span><span>${pic(al)}${e(a)}</span></div></div>`;
 let day=0,items=[];
 async function matches(){
- const d=day,date=ymd(d),k="m7"+date;
- $("m").innerHTML="جارٍ التحديث…";
- let out="",why="";
+ const d=day,date=ymd(d),k="v7"+date;
+ $("m").textContent="جارٍ تحديث المباريات…";
  try{
-  let c=null;try{c=JSON.parse(localStorage.getItem(k))}catch{}
-  if(c&&Date.now()-c.t<1200000)out=c.h;else{
-   const j=await json(`https://v3.football.api-sports.io/fixtures?date=${date}&timezone=Asia/Aden`,{headers:{"x-apisports-key":KEY}});
-   const err=Object.values(j.errors||{}).join(" ");if(err)throw Error(err);
-   const rank=m=>m.league.country=="Yemen"?0:ARAB.includes(m.league.country)?1:WORLD.includes(m.league.id)?2:9;
-   let last="";
-   out=j.response.filter(m=>rank(m)<9).sort((a,b)=>rank(a)-rank(b)||a.league.id-b.league.id).map(m=>{
-    const g=ar(m.league.name)+" · "+ar(m.league.country),head=g!=last?`<h3>${e(last=g)}</h3>`:"",s=m.fixture.status.short;
-    const st=s=="NS"?"لم تبدأ":["FT","AET","PEN"].includes(s)?"انتهت":s=="HT"?"استراحة":s=="PST"?"مؤجلة":"مباشر "+(m.fixture.status.elapsed||"");
-    const mid=m.goals.home==null?m.fixture.date.slice(11,16):m.goals.home+" - "+m.goals.away;
-    return head+row(ar(m.teams.home.name),ar(m.teams.away.name),mid,st,m.teams.home.logo,m.teams.away.logo)}).join("");
-   try{localStorage.setItem(k,JSON.stringify({t:Date.now(),h:out}))}catch{}
+  let list;try{const c=JSON.parse(localStorage.getItem(k));if(Date.now()-c.t<1200000)list=c.l}catch{}
+  if(!list){
+   const r=await fetch(`https://v3.football.api-sports.io/fixtures?date=${date}&timezone=Asia/Aden`,{headers:{"x-apisports-key":KEY}});
+   const j=await r.json();
+   if(Object.keys(j.errors||{}).length||!j.response)throw Error();
+   list=j.response.filter(m=>LG[m.league.id]||CO[m.league.country]);
+   try{localStorage.setItem(k,JSON.stringify({t:Date.now(),l:list}))}catch{}
   }
- }catch(x){
-  why=`<small>API-Football: ${e(x.message)}</small>`;
-  for(const s in L)try{
-   const j=await json(ESPN+`site/v2/sports/soccer/${s}/scoreboard?dates=${date.replace(/-/g,"")}`);
-   for(const v of j.events||[]){const c=v.competitions[0].competitors,h=c.find(t=>t.homeAway=="home"),a=c.find(t=>t.homeAway=="away"),t=v.status.type.state;
-    out+=row(ar(h.team.displayName),ar(a.team.displayName),t=="pre"?new Date(v.date).toTimeString().slice(0,5):h.score+" - "+a.score,L[s],h.team.logo,a.team.logo)}
-  }catch{}
- }
- if(d==day)$("m").innerHTML=(out||'<div class="box">لا توجد مباريات متاحة.</div>')+why;
+  if(d!=day)return;
+  let last="",hidden=0,out="";
+  list.sort((a,b)=>(b.league.country=="Yemen")-(a.league.country=="Yemen")||a.league.id-b.league.id).forEach(m=>{
+   const h=ar(m.teams.home.name),a=ar(m.teams.away.name);
+   if(!h||!a){hidden++;return}
+   const g=LG[m.league.id]||"بطولات "+CO[m.league.country],s=m.fixture.status.short;
+   if(g!=last){out+=`<h3>${g}</h3>`;last=g}
+   const st=s=="NS"?"لم تبدأ":["FT","AET","PEN"].includes(s)?"انتهت":s=="HT"?"استراحة":["1H","2H","ET","P","LIVE","BT"].includes(s)?"مباشر":"مؤجلة";
+   const mid=m.goals.home==null?m.fixture.date.slice(11,16):m.goals.home+" - "+m.goals.away;
+   out+=row(h,a,mid,st,m.teams.home.logo,m.teams.away.logo);
+  });
+  $("m").innerHTML=(out||'<div class="box">لا توجد مباريات متاحة.</div>')+(hidden?`<small>مباريات مخفية لعدم توفر الاسم العربي: ${hidden}</small>`:"");
+ }catch{if(d==day)$("m").innerHTML='<div class="box">تعذّر جلب المباريات حاليًا.</div>'}
 }
 function local(){
- $("local").innerHTML=items.filter(x=>x.type=="match"&&x.event_date==ymd(day)).map(x=>`<small>${e(x.title)}</small>`+row(x.home,x.away,x.home_score==null?"×":e(x.home_score+" - "+x.away_score),"")).join("");
+ $("local").innerHTML=items.filter(x=>x.type=="match"&&x.event_date==ymd(day)).map(x=>`<small>${e(x.title)}</small>`+row(x.home,x.away,x.home_score==null?"×":x.home_score+" - "+x.away_score,"")).join("");
 }
-const card=x=>`<div class="box">${pic(x.image_url)}<h3>${e(x.title)}</h3><div style="white-space:pre-wrap">${e(x.body)}</div></div>`;
+const card=x=>`<div class="box">${pic(x.image_url,"full")}<h3>${e(x.title)}</h3><div style="white-space:pre-wrap">${e(x.body)}</div></div>`;
+function hero(x){
+ const u=x?x.image_url:typeof HERO!="undefined"?HERO:"";
+ $("hero").innerHTML=pic(u)+(x?`<h3>${e(x.title)}</h3><div style="background:#111;padding:0 14px 10px;white-space:pre-wrap">${e(x.body)}</div>`:u?"":"<h3>كرة القدم الشبوانية.. من الملعب إلى الجمهور</h3>");
+}
 function show(){
- const news=f=>items.filter(x=>x.type=="news"&&f(x.category||"")).map(card).join("");
- const main=news(c=>!c.startsWith("office")&&c!="archive");if(main)$("n").innerHTML=main;
- $("of").innerHTML=news(c=>c.startsWith("office"))||"لا يوجد منشور بعد.";
- $("ar").innerHTML=news(c=>c=="archive")||"لا يوجد محتوى بعد.";
- $("pl").innerHTML=items.filter(x=>x.type=="player").map(p=>`<details><summary>${e(p.title)}</summary>${pic(p.image_url).replace("<img",'<img width="180"')}${Object.entries(p.data||{}).filter(x=>x[1]).map(([k,v])=>`<div>${({position:"المركز",club:"النادي",age:"العمر",height:"الطول",foot:"القدم",value:"القيمة السوقية",number:"الرقم",apps:"المشاركات",goals:"الأهداف",assists:"صناعة",yellow:"صفراء",red:"حمراء"})[k]||e(k)}: ${e(v)}</div>`).join("")}<p>${e(p.body)}</p></details>`).join("")||"لم يُضف لاعبون بعد.";
+ const news=f=>items.filter(x=>x.type=="news"&&f(x.category||""));
+ const main=news(c=>!c.startsWith("office")&&c!="archive");
+ hero(main[0]);$("n").innerHTML=main.slice(1,6).map(card).join("");
+ $("of").innerHTML=news(c=>c.startsWith("office")).map(card).join("")||"لا يوجد منشور بعد.";
+ $("ar").innerHTML=news(c=>c=="archive").map(card).join("")||"لا يوجد محتوى بعد.";
+ const F={position:"المركز",club:"النادي",age:"العمر",height:"الطول",foot:"القدم",value:"القيمة السوقية",number:"الرقم",apps:"المشاركات",goals:"الأهداف",assists:"صناعة",yellow:"صفراء",red:"حمراء"};
+ $("pl").innerHTML=items.filter(x=>x.type=="player").map(p=>`<details><summary>${e(p.title)}</summary>${pic(p.image_url,"full")}${Object.keys(F).filter(k=>p.data&&p.data[k]).map(k=>`<div>${F[k]}: ${e(p.data[k])}</div>`).join("")}<p>${e(p.body)}</p></details>`).join("")||"لم يُضف لاعبون بعد.";
  local();
-}
-async function sync(){
- const c=window.CFG;if(!c||!c.url||!c.key||!window.supabase)return;
- const {data}=await supabase.createClient(c.url,c.key).from("items").select("*").order("created_at",{ascending:false}).limit(300);
- if(data){items=data;show()}
 }
 const clubs=typeof SHABWAH!="undefined"?SHABWAH:"المجد (هدى),تضامن شبوة,شباب أكتوبر,قناء رضوم,النهضة (خورة),سلمان,شباب المصينعة,طهم,عبدان,النصر,طليعة حبان,اتحاد جردان,الانطلاق,الكفاح".split(",").map(n=>[n]);
 $("cl").innerHTML=clubs.map(([n,u])=>`<div>${pic(u)}${e(n)}</div>`).join("");
-if(typeof LOGOS!="undefined")$("lg").innerHTML=Object.entries(LOGOS).map(([n,a])=>`<details><summary>${n}</summary><div class="g">${a.map(u=>`<div>${pic(u)}</div>`).join("")}</div></details>`).join("");
-for(const k in L)$("sel").add(new Option(L[k],k));
-$("sel").onchange=async()=>{const s=$("sel").value;if(!s)return;try{const j=await json(ESPN+`v2/sports/soccer/${s}/standings`);
- $("tbl").innerHTML="<table><tr><th>الفريق</th><th>نقاط</th></tr>"+j.children[0].standings.entries.map(x=>`<tr><td>${e(ar(x.team.displayName))}</td><td>${e(x.stats.find(a=>a.name=="points")?.displayValue)}</td></tr>`).join("")+"</table>"}catch{$("tbl").textContent="الترتيب غير متوفر."}};
+$("lg").innerHTML=typeof LOGOS!="undefined"?Object.entries(LOGOS).map(([n,a])=>`<details><summary>${n}</summary><div class="g">${a.map(u=>`<div>${pic(u)}</div>`).join("")}</div></details>`).join(""):'<div class="box">الدوري اليمني · كأس الجمهورية · كأس شبوة</div>';
 document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{day=+b.dataset.d;document.querySelectorAll("[data-d]").forEach(x=>x.className=x==b?"on":"");local();matches()});
-show();matches();sync();setInterval(sync,60000);
+async function sync(){
+ const c=window.CFG;if(!c||!c.url||!c.key||!window.supabase)return;
+ window.sb=window.sb||supabase.createClient(c.url,c.key);
+ const {data}=await sb.from("items").select("*").order("created_at",{ascending:false}).limit(300);
+ if(data&&JSON.stringify(data)!=JSON.stringify(items)){items=data;show()}
+}
+hero();matches();sync();setInterval(sync,60000);
 </script>
 </body>
 </html>
